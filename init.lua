@@ -39,7 +39,9 @@ minetest.register_chatcommand("qrcode", {
 	func = function(name, message)
 		local player = minetest.get_player_by_name(name)
 		local pos = player:get_pos()
-		pos = {x: pos.x - 1, y: pos.y - 1, z: pos.z - 1}
+		pos.x = pos.x - 1
+		pos.y = pos.y - 1
+		pos.z = pos.z - 1
 		local ok, tab_or_message = qrencode.qrcode(message)
 		if not ok then
 			print('Something went wrong')
