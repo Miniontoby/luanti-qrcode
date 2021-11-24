@@ -1,0 +1,19 @@
+stages:
+  - test
+
+variables:
+  GECKODRIVER_VERSION: "0.23.0"
+  # LUA_WEB_DRIVER_LOG_LEVEL: "notice"
+
+test-centos7:
+  image: centos:7
+  stage: test
+  before_script:
+    - yum install -q -y epel-release
+    - yum install -q -y
+        lua-devel
+        luajit
+        luajit-devel
+        luarocks
+  script:
+    - luajit init.lua
