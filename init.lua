@@ -39,6 +39,7 @@ minetest.register_chatcommand("qrcode", {
 	func = function(name, message)
 		local player = minetest.get_player_by_name(name)
 		local pos = player:get_pos()
+		pos = {x: pos.x - 1, y: pos.y - 1, z: pos.z - 1}
 		local ok, tab_or_message = qrencode.qrcode(message)
 		if not ok then
 			print('Something went wrong')
@@ -48,11 +49,9 @@ minetest.register_chatcommand("qrcode", {
 			for x=1,#rows do
 				for z=1,#rows do
 					if rows[x][z] == "1" then
-						minetest.set_node(vector.new(pos.x + x, pos.y - 1, pos.z + z), { name = "wool:black" })
+						minetest.set_node(vector.new(pos.x + x, pos.y, pos.z + z), { name = "wool:black" })
 					elseif rows[x][z] == "0" then
-						minetest.set_node(vector.new(pos.x + x, pos.y - 1, pos.z + z), { name = "wool:white" })
---					else
---						string = string .. " "
+						minetest.set_node(vector.new(pos.x + x, pos.y, pos.z + z), { name = "wool:white" })
 					end
 				end
 			end
