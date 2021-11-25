@@ -8,6 +8,8 @@ Use `/qrcode <message>` and it will make a QR Code into the positive x and posit
 ### Installing mod:
 
 
-Download from source
+Download from source: https://edugit.org/Miniontoby/minetest-qrcode.git 
+Or use ContentDB: https://content.minetest.net/packages/Miniontoby
 
-and add `qrcode` to `secure.trusted_mods` in your minetest.conf or else your world will not start
+If you minetest gives an error for the function: `dofile('qrencode.lua')` or something like that
+Then add `qrcode` to `secure.trusted_mods` in your minetest.conf and you are good to go
