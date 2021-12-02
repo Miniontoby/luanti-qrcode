@@ -1,4 +1,3 @@
-
 qrencode = dofile(minetest.get_modpath(minetest.get_current_modname()) .. "/qrencode.lua")
 
 local function matrix_to_string(tab)
@@ -36,6 +35,7 @@ end
 minetest.register_chatcommand("qrcode", {
 	params = "<message>",
 	description = "Creates QR Code.",
+	privs = {server = true},
 	func = function(name, message)
 		local player = minetest.get_player_by_name(name)
 		local pos = player:get_pos()
