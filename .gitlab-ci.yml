@@ -16,4 +16,4 @@ test-centos7:
         luajit-devel
         luarocks
   script:
-    - luajit init.lua
+    #- luajit init.lua
