@@ -1,14 +1,13 @@
 stages:
-  - build
   - test
 
 test-centos7:
   image: centos:7
   stage: test
   before_script:
-    - yum update -q -y
-    - yum install luarocks
-    - luarocks install luacheck
+    - sudo yum update -q -y
+    - sudo yum install luarocks
+    - sudo luarocks install luacheck
   script:
     - luacheck .
     #- luajit init.lua
