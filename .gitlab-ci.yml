@@ -6,8 +6,8 @@ test-centos7:
   image: centos:7
   stage: test
   before_script:
-    - apt-get update -qy
-    - apt-get install luarocks
+    - yum update -q -y
+    - yum install luarocks
     - luarocks install luacheck
   script:
     - luacheck .
