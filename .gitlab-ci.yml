@@ -5,7 +5,8 @@ test-debian9:
   image: debian:9
   stage: test
   before_script:
-    - apt-get update -q -y
+    - apt-get upgrade
+    - apt-get update -y
     - apt-get install luarocks
   script:
     - luarocks install luacheck
