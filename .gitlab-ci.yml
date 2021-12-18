@@ -1,14 +1,14 @@
 stages:
   - test
 
-test-centos7:
-  image: centos:7
+test-debian9:
+  image: debian:9
   stage: test
   before_script:
-    - yum update -q -y
-    - yum install luarocks
-    - luarocks install luacheck
+    - apt-get update -q -y
+    - apt-get install luarocks
   script:
+    - luarocks install luacheck
     - luacheck .
     #- luajit init.lua
 
