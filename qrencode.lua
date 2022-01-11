@@ -557,8 +557,8 @@ local function calculate_error_correction(data,num_ec_codewords)
 	local highest_exponent = len_message + num_ec_codewords - 1
 	local gp_alpha,tmp
 	local he
-	local gp_int = {}
-	local mp_int,mp_alpha = {},{}
+	--local gp_int = {}
+	local mp_int = {}
 	-- create message shifted to left (highest exponent)
 	for i=1,len_message do
 		mp_int[highest_exponent - i + 1] = mp[i]
@@ -568,7 +568,7 @@ local function calculate_error_correction(data,num_ec_codewords)
 	end
 	mp_int[0] = 0
 
-	mp_alpha = convert_to_alpha(mp_int)
+	local mp_alpha = convert_to_alpha(mp_int)
 
 	while highest_exponent >= num_ec_codewords do
 		gp_alpha = get_generator_polynominal_adjusted(num_ec_codewords,highest_exponent)
@@ -897,7 +897,8 @@ local alignment_pattern = {
 {},{6,18},{6,22},{6,26},{6,30},{6,34}, -- 1-6
 {6,22,38},{6,24,42},{6,26,46},{6,28,50},{6,30,54},{6,32,58},{6,34,62}, -- 7-13
 {6,26,46,66},{6,26,48,70},{6,26,50,74},{6,30,54,78},{6,30,56,82},{6,30,58,86},{6,34,62,90}, -- 14-20
-{6,28,50,72,94},{6,26,50,74,98},{6,30,54,78,102},{6,28,54,80,106},{6,32,58,84,110},{6,30,58,86,114},{6,34,62,90,118}, -- 21-27
+{6,28,50,72,94},{6,26,50,74,98},{6,30,54,78,102},{6,28,54,80,106},{6,32,58,84,110},{6,30,58,86,114},{6,34,62,90,118},
+-- 21-27
 {6,26,50,74,98 ,122},{6,30,54,78,102,126},{6,26,52,78,104,130},{6,30,56,82,108,134},{6,34,60,86,112,138},
 {6,30,58,86,114,142},{6,34,62,90,118,146}, -- 28-34
 {6,30,54,78,102,126,150}, {6,24,50,76,102,128,154},{6,28,54,80,106,132,158},{6,32,58,84,110,136,162},
@@ -1013,7 +1014,7 @@ local version_information = {"001010010011111000", "001111011010000100", "100110
 -- Versions 7 and above need two bitfields with version information added to the code
 local function add_version_information(matrix,version)
 	if version < 7 then return end
-	local size = #matrix
+	--local size = #matrix
 	local bitstring = version_information[version - 6]
 	local x,y, bit
 	local start_x, start_y
@@ -1200,7 +1201,7 @@ end
 --- reading the code.
 -- Return the penalty for the given matrix
 local function calculate_penalty(matrix)
-	local penalty1, penalty2, penalty3, penalty4 = 0,0,0,0
+	local penalty1, penalty2, penalty3 = 0,0,0
 	local size = #matrix
 	-- this is for penalty 4
 	local number_of_dark_cells = 0
@@ -1263,9 +1264,9 @@ local function calculate_penalty(matrix)
 			-- 2: Block of modules in same color
 			-- -----------------------------------
 			-- Blocksize = m × n-> 3 × (m-1) × (n-1)
-			if (y < size - 1) and ( x < size - 1) and ( (matrix[x][y] < 0 and matrix[x+1][y] < 0 and matrix[x][y+1] < 0 
-				and matrix[x+1][y+1] < 0) or (matrix[x][y] > 0 and matrix[x+1][y] > 0 and matrix[x][y+1] > 0 
-			and matrix[x+1][y+1] > 0) ) then
+			if (y < size - 1) and ( x < size - 1) and ( (matrix[x][y] < 0 and matrix[x+1][y] < 0 and matrix[x][y+1] < 0
+				and matrix[x+1][y+1] < 0) or (matrix[x][y] > 0 and matrix[x+1][y] > 0 and matrix[x][y+1] > 0
+				and matrix[x+1][y+1] > 0) ) then
 				penalty2 = penalty2 + 3
 			end
 
@@ -1317,7 +1318,7 @@ local function calculate_penalty(matrix)
 	-- ----------------------------------------------
 	-- 50 ± (5 × k)% to 50 ± (5 × (k + 1))% -> 10 × k
 	local dark_ratio = number_of_dark_cells / ( size * size )
-	penalty4 = math.floor(math.abs(dark_ratio * 100 - 50)) * 2
+	local penalty4 = math.floor(math.abs(dark_ratio * 100 - 50)) * 2
 	return penalty1 + penalty2 + penalty3 + penalty4
 end
 
